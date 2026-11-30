@@ -11,6 +11,8 @@
   let toast = $state("");
   let userSearch = $state("");
 
+  const selectedSet = $derived(new Set(selectedUserIds));
+
   const filteredUsers = $derived(
     data.allUsers.filter(
       (u) =>
@@ -101,13 +103,13 @@
   <div
     class="max-h-96 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg divide-y divide-gray-100 dark:divide-gray-700"
   >
-    {#each filteredUsers as user}
+    {#each filteredUsers as user (user.id)}
       <label
         class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
       >
         <input
           type="checkbox"
-          checked={selectedUserIds.includes(user.id)}
+          checked={selectedSet.has(user.id)}
           onchange={() => toggleUser(user.id)}
           class="h-4 w-4 rounded border-gray-300 text-indigo-600"
         />
