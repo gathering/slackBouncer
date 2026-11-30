@@ -27,7 +27,7 @@
   }
 </script>
 
-<div class="flex items-center justify-between mb-6">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
   <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Channels</h1>
   <button
     onclick={syncChannels}
@@ -53,13 +53,13 @@
 </div>
 
 <div
-  class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+  class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-x-auto"
 >
   <table class="w-full text-sm">
     <thead class="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
       <tr>
         <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-gray-300">Channel</th>
-        <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-gray-300">Type</th>
+        <th class="hidden sm:table-cell text-left px-4 py-3 font-medium text-gray-700 dark:text-gray-300">Type</th>
         <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-gray-300">Status</th>
         <th class="px-4 py-3"></th>
       </tr>
@@ -67,8 +67,8 @@
     <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
       {#each filtered as ch}
         <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-          <td class="px-4 py-3 font-medium text-gray-900 dark:text-gray-100">#{ch.name}</td>
-          <td class="px-4 py-3 text-gray-500 dark:text-gray-400">
+          <td class="px-4 py-3 font-medium text-gray-900 dark:text-gray-100 break-words">#{ch.name}</td>
+          <td class="hidden sm:table-cell px-4 py-3 text-gray-500 dark:text-gray-400">
             {ch.isGeneral ? "General" : ch.isPrivate ? "Private" : "Public"}
           </td>
           <td class="px-4 py-3">
@@ -84,7 +84,7 @@
               >
             {/if}
           </td>
-          <td class="px-4 py-3 text-right">
+          <td class="px-4 py-3 text-right whitespace-nowrap">
             <a
               href="/admin/channels/{ch.id}"
               class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300">Configure →</a

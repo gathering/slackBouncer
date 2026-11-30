@@ -102,8 +102,8 @@
   >
 </div>
 
-<div class="flex items-center justify-between mb-6">
-  <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">#{data.channel.name}</h1>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+  <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 break-words">#{data.channel.name}</h1>
   <div class="flex items-center gap-3">
     <span class="text-sm text-gray-500 dark:text-gray-400">
       {data.channel.isGeneral
@@ -123,8 +123,8 @@
 
 <div class="grid gap-6">
   <!-- Enable/disable card -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-    <div class="flex items-center justify-between">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+    <div class="flex items-center justify-between gap-4">
       <div>
         <h2 class="font-semibold text-gray-900 dark:text-gray-100">Command enabled</h2>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -135,7 +135,7 @@
         onclick={toggleEnabled}
         disabled={saving}
         aria-label={isEnabled ? "Disable channel" : "Enable channel"}
-        class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {isEnabled
+        class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none {isEnabled
           ? 'bg-indigo-600'
           : 'bg-gray-300 dark:bg-gray-600'} disabled:opacity-50"
       >
@@ -149,8 +149,8 @@
   </div>
 
   <!-- Allow all users card -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-    <div class="flex items-center justify-between">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+    <div class="flex items-center justify-between gap-4">
       <div>
         <h2 class="font-semibold text-gray-900 dark:text-gray-100">Allow all channel members</h2>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -162,7 +162,7 @@
         onclick={toggleAllowAllUsers}
         disabled={saving}
         aria-label={allowAllUsers ? "Disable allow all" : "Enable allow all"}
-        class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {allowAllUsers
+        class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none {allowAllUsers
           ? 'bg-indigo-600'
           : 'bg-gray-300 dark:bg-gray-600'} disabled:opacity-50"
       >
@@ -176,8 +176,8 @@
   </div>
 
   <!-- Allowlist card -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-    <div class="flex items-center justify-between mb-4">
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <div>
         <h2 class="font-semibold text-gray-900 dark:text-gray-100">Channel allowlist</h2>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -212,10 +212,10 @@
             onchange={() => toggleUser(user.id)}
             class="h-4 w-4 rounded border-gray-300 text-indigo-600"
           />
-          <span class="flex-1 text-sm">
+          <span class="flex-1 min-w-0 text-sm">
             <span class="font-medium text-gray-900 dark:text-gray-100">{user.displayName}</span>
             {#if user.email}
-              <span class="text-gray-500 dark:text-gray-400 ml-1">({user.email})</span>
+              <span class="text-gray-500 dark:text-gray-400 ml-1 break-all">({user.email})</span>
             {/if}
           </span>
           {#if isGlobal(user.id)}
