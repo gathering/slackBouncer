@@ -22,7 +22,7 @@
       </tr>
     </thead>
     <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-      {#each data.logs as log}
+      {#each data.logs as log (log.id)}
         <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
           <td class="px-4 py-3 text-gray-500 dark:text-gray-400 whitespace-nowrap"
             >{formatDate(log.createdAt)}</td

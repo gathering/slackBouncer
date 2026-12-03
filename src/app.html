@@ -12,7 +12,15 @@
     </script>
     %sveltekit.head%
   </head>
-  <body data-sveltekit-preload-data="hover">
+  <body>
+    <script>
+      // Hover preloading fires on touchstart on touch devices, so scrolling
+      // over links would trigger a data load for each. Only enable it where
+      // a real hover is possible.
+      if (matchMedia('(hover: hover)').matches) {
+        document.body.dataset.sveltekitPreloadData = 'hover';
+      }
+    </script>
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>

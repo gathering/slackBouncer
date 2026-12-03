@@ -65,7 +65,7 @@
       </tr>
     </thead>
     <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-      {#each filtered as ch}
+      {#each filtered as ch (ch.id)}
         <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
           <td class="px-4 py-3 font-medium text-gray-900 dark:text-gray-100 break-words">#{ch.name}</td>
           <td class="hidden sm:table-cell px-4 py-3 text-gray-500 dark:text-gray-400">
