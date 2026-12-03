@@ -61,9 +61,9 @@
   }
 </script>
 
-<div class="flex items-center justify-between mb-6">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
   <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Global Allowlist</h1>
-  <div class="flex gap-3">
+  <div class="flex flex-wrap gap-3">
     <button
       onclick={syncUsers}
       disabled={syncing}
@@ -87,7 +87,7 @@
   </div>
 {/if}
 
-<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
   <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
     Users on the global allowlist can use /allaihopa in any enabled channel.
   </p>
@@ -111,7 +111,7 @@
           onchange={() => toggleUser(user.id)}
           class="h-4 w-4 rounded border-gray-300 text-indigo-600"
         />
-        <span class="flex-1 text-sm flex items-center gap-2">
+        <span class="flex-1 min-w-0 text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
           <span class="font-medium text-gray-900 dark:text-gray-100">{user.displayName}</span>
           {#if user.isUltraRestricted}
             <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400">Single-channel guest</span>
@@ -119,7 +119,7 @@
             <span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">Multi-channel guest</span>
           {/if}
           {#if user.email}
-            <span class="text-gray-500 dark:text-gray-400">({user.email})</span>
+            <span class="text-gray-500 dark:text-gray-400 break-all">({user.email})</span>
           {/if}
         </span>
       </label>

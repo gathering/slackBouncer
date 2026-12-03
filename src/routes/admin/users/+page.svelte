@@ -44,7 +44,7 @@
   );
 </script>
 
-<div class="flex items-center justify-between mb-6">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6">
   <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Users</h1>
   <div class="text-sm text-gray-500 dark:text-gray-400">
     {data.slackUsers.length} Slack · {data.keycloakUsers.length} Keycloak
@@ -62,7 +62,7 @@
   </div>
 {/if}
 
-<div class="mb-4 flex gap-2">
+<div class="mb-4 flex flex-wrap gap-2">
   <button
     onclick={() => (tab = "slack")}
     class="px-4 py-2 rounded-lg text-sm font-medium {tab === 'slack'
@@ -97,8 +97,8 @@
 />
 
 {#if tab === "slack"}
-  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-    <table class="w-full text-sm">
+  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-x-auto">
+    <table class="w-full min-w-[34rem] text-sm">
       <thead class="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
         <tr>
           <th class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Name</th>
@@ -138,8 +138,8 @@
     </table>
   </div>
 {:else if tab === "keycloak"}
-  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-    <table class="w-full text-sm">
+  <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-x-auto">
+    <table class="w-full min-w-[34rem] text-sm">
       <thead class="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
         <tr>
           <th class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Name</th>
@@ -182,8 +182,8 @@
         <h2 class="text-base font-semibold text-gray-700 dark:text-gray-300 mb-2">
           In Slack, not in Keycloak ({slackOnly.length})
         </h2>
-        <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-          <table class="w-full text-sm">
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-x-auto">
+          <table class="w-full min-w-[34rem] text-sm">
             <thead class="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
               <tr>
                 <th class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300"
@@ -224,8 +224,8 @@
         <h2 class="text-base font-semibold text-gray-700 dark:text-gray-300 mb-2">
           In Keycloak, not in Slack ({keycloakOnly.length})
         </h2>
-        <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-          <table class="w-full text-sm">
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-x-auto">
+          <table class="w-full min-w-[34rem] text-sm">
             <thead class="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
               <tr>
                 <th class="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300"

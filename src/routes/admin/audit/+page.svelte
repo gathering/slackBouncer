@@ -9,9 +9,9 @@
 <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Audit Log</h1>
 
 <div
-  class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+  class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-x-auto"
 >
-  <table class="w-full text-sm">
+  <table class="w-full min-w-[44rem] text-sm">
     <thead class="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
       <tr>
         <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-gray-300">Time</th>
