@@ -2,6 +2,9 @@ import * as openidClient from "openid-client";
 import { env } from "$env/dynamic/private";
 import { prisma } from "$lib/server/db/client";
 
+// Don't let a slow Keycloak admin API stall the page load that awaits it
+const KEYCLOAK_REQUEST_TIMEOUT_MS = 10_000;
+
 let _config: openidClient.Configuration | null = null;
 
 export async function getOidcConfig(): Promise<openidClient.Configuration> {
@@ -136,6 +139,7 @@ export async function getKeycloakUsers(): Promise<
       client_id: env.KEYCLOAK_WANNABE_CLIENT_ID,
       client_secret: env.KEYCLOAK_WANNABE_CLIENT_SECRET,
     }),
+    signal: AbortSignal.timeout(KEYCLOAK_REQUEST_TIMEOUT_MS),
   });
   if (!tokenRes.ok)
     throw new Error(`Failed to get Keycloak token: ${tokenRes.status}`);
@@ -146,6 +150,7 @@ export async function getKeycloakUsers(): Promise<
   const groupsUrl = `${baseUrl}/admin/realms/${realm}/groups?search=${encodeURIComponent(groupName)}&exact=true`;
   const groupsRes = await fetch(groupsUrl, {
     headers: { Authorization: `Bearer ${access_token}` },
+    signal: AbortSignal.timeout(KEYCLOAK_REQUEST_TIMEOUT_MS),
   });
   if (!groupsRes.ok) {
     const detail = (await groupsRes.text().catch(() => "")).slice(0, 300);
@@ -163,6 +168,7 @@ export async function getKeycloakUsers(): Promise<
   const usersUrl = `${baseUrl}/admin/realms/${realm}/groups/${group.id}/members?max=1000`;
   const usersRes = await fetch(usersUrl, {
     headers: { Authorization: `Bearer ${access_token}` },
+    signal: AbortSignal.timeout(KEYCLOAK_REQUEST_TIMEOUT_MS),
   });
   if (!usersRes.ok)
     throw new Error(`Failed to fetch Keycloak users: ${usersRes.status}`);

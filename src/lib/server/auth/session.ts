@@ -42,7 +42,13 @@ export function readSession(event: RequestEvent): SessionData | null {
   const sig = token.slice(dotIndex + 1);
   const expectedSig = sign(encoded, env.SESSION_SECRET);
 
-  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) {
+  // timingSafeEqual throws when the lengths differ
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (
+    sigBuf.length !== expectedBuf.length ||
+    !crypto.timingSafeEqual(sigBuf, expectedBuf)
+  ) {
     return null;
   }
 
