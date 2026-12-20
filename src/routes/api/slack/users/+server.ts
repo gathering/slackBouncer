@@ -1,6 +1,6 @@
 import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 
 export const GET: RequestHandler = async () => {
   const users = await prisma.slackUser.findMany({

@@ -1,6 +1,6 @@
 import { redirect } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { getAuthorizationUrl } from "$lib/server/auth/keycloak";
+import { getAuthorizationUrl } from "#lib/server/auth/keycloak.js";
 import * as crypto from "node:crypto";
 import * as openidClient from "openid-client";
 

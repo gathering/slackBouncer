@@ -1,7 +1,8 @@
-import type { Handle, RequestEvent } from "@sveltejs/kit";
+import type { RequestEvent } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
 import { redirect } from "@sveltejs/kit";
-import { readSession } from "$lib/server/auth/session";
-import { prisma } from "$lib/server/db/client";
+import { readSession } from "#lib/server/auth/session.js";
+import { prisma } from "#lib/server/db/client.js";
 
 // Slack posts its slash commands as a form with no Origin header. The
 // request is authenticated by its signature (slack/verify.ts), not by origin.

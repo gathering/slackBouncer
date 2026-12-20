@@ -1,6 +1,6 @@
 import type { PageServerLoad } from "./$types";
 import { error } from "@sveltejs/kit";
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 
 export const load: PageServerLoad = async ({ params }) => {
   const channel = await prisma.slackChannel.findUnique({

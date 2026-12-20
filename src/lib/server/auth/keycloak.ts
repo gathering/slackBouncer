@@ -1,6 +1,6 @@
 import * as openidClient from "openid-client";
 import { env } from "$env/dynamic/private";
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 
 // Don't let a slow Keycloak admin API stall the page load that awaits it
 const KEYCLOAK_REQUEST_TIMEOUT_MS = 10_000;

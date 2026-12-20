@@ -1,7 +1,7 @@
 import { redirect } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { destroySession, readSession } from "$lib/server/auth/session";
-import { getLogoutUrl } from "$lib/server/auth/keycloak";
+import { destroySession, readSession } from "#lib/server/auth/session.js";
+import { getLogoutUrl } from "#lib/server/auth/keycloak.js";
 
 export const POST: RequestHandler = async (event) => {
   const session = readSession(event);

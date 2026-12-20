@@ -1,8 +1,8 @@
 import { json, error } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 import { z } from "zod";
-import { logAudit } from "$lib/server/services/audit";
+import { logAudit } from "#lib/server/services/audit.js";
 
 export const GET: RequestHandler = async ({ params, locals }) => {
   if (!locals.admin) throw error(401, "Unauthorized");
