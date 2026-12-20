@@ -1,0 +1,63 @@
+version: 2
+
+updates:
+  # pnpm is "npm" for Dependabot
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "16:00"
+      timezone: Europe/Oslo
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 4
+    groups:
+      # Security updates: one PR for all non-major fixes. Majors get their own PR.
+      security-patches:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+      # Everything else: minor/patch only. Majors get individual PRs.
+      catch-all:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    labels: [dependencies, dependabot, javascript]
+
+  # Base images in Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "16:00"
+      timezone: Europe/Oslo
+    cooldown:
+      default-days: 3
+    labels: [dependencies, dependabot, docker]
+
+  # Images in docker-compose.dev.yml
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "16:00"
+      timezone: Europe/Oslo
+    cooldown:
+      default-days: 3
+    labels: [dependencies, dependabot, docker]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "16:00"
+      timezone: Europe/Oslo
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [dependencies, dependabot, github-actions]
