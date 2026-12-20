@@ -1,6 +1,6 @@
 import type { PageServerLoad } from "./$types";
-import { prisma } from "$lib/server/db/client";
-import { getKeycloakUsers } from "$lib/server/auth/keycloak";
+import { prisma } from "#lib/server/db/client.js";
+import { getKeycloakUsers } from "#lib/server/auth/keycloak.js";
 
 export const load: PageServerLoad = async () => {
   const [slackUsers, keycloakUsers] = await Promise.all([

@@ -1,5 +1,5 @@
 import type { PageServerLoad } from "./$types";
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 
 export const load: PageServerLoad = async () => {
   const [allUsers, globalEntries] = await Promise.all([

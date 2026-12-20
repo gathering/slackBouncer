@@ -1,5 +1,5 @@
-import { prisma } from "$lib/server/db/client";
-import { getUsers, getChannels } from "$lib/server/slack/client";
+import { prisma } from "#lib/server/db/client.js";
+import { getUsers, getChannels } from "#lib/server/slack/client.js";
 
 export async function syncSlackUsers(): Promise<{ synced: number; active: number }> {
   const users = await getUsers();

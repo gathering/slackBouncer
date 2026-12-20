@@ -1,5 +1,5 @@
-import { prisma } from "$lib/server/db/client";
-import { isUserInChannel } from "$lib/server/slack/client";
+import { prisma } from "#lib/server/db/client.js";
+import { isUserInChannel } from "#lib/server/slack/client.js";
 
 export async function canUserTellAll(
   userId: string,

@@ -3,9 +3,9 @@ import type { RequestHandler } from "./$types";
 import {
   verifySlackSignature,
   getSigningSecret,
-} from "$lib/server/slack/verify";
-import { canUserTellAll } from "$lib/server/services/authorization";
-import { prisma } from "$lib/server/db/client";
+} from "#lib/server/slack/verify.js";
+import { canUserTellAll } from "#lib/server/services/authorization.js";
+import { prisma } from "#lib/server/db/client.js";
 
 export const POST: RequestHandler = async ({ request }) => {
   const rawBody = await request.text();

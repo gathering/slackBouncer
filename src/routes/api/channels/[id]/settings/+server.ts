@@ -1,9 +1,9 @@
 import { json, error } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 import { z } from "zod";
-import { logAudit } from "$lib/server/services/audit";
-import { joinChannel } from "$lib/server/slack/client";
+import { logAudit } from "#lib/server/services/audit.js";
+import { joinChannel } from "#lib/server/slack/client.js";
 
 const schema = z.object({
   isEnabled: z.boolean().optional(),

@@ -3,8 +3,8 @@ import type { RequestHandler } from "./$types";
 import {
   handleCallback,
   upsertAdminFromKeycloak,
-} from "$lib/server/auth/keycloak";
-import { createSession } from "$lib/server/auth/session";
+} from "#lib/server/auth/keycloak.js";
+import { createSession } from "#lib/server/auth/session.js";
 import { env } from "$env/dynamic/private";
 
 export const GET: RequestHandler = async (event) => {

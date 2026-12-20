@@ -1,4 +1,4 @@
-import { prisma } from "$lib/server/db/client";
+import { prisma } from "#lib/server/db/client.js";
 import type { Prisma } from "@prisma/client";
 
 export async function logAudit(
