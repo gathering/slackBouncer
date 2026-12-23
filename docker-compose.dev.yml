@@ -12,7 +12,7 @@ services:
       - ./keycloak/init-db.sql:/docker-entrypoint-initdb.d/init-keycloak-db.sql
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.5.7
+    image: quay.io/keycloak/keycloak:26.8.4-2
     command: start-dev --import-realm
     environment:
       KEYCLOAK_ADMIN: admin
