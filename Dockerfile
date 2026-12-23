@@ -1,5 +1,5 @@
 # --- Build stage ---
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 ENV PNPM_HOME="/pnpm"
@@ -14,7 +14,7 @@ RUN pnpm exec prisma generate
 RUN pnpm run build
 
 # --- Production stage ---
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
